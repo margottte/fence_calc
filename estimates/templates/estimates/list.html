@@ -1,0 +1,25 @@
+{% extends "estimates/base.html" %}
+{% block content %}
+<h1>Сметы</h1>
+<form method="get">
+  <input name="q" value="{{ query }}" placeholder="Клиент">
+  <button>Найти</button>
+</form>
+<div class="table-wrap">
+<table>
+  <tr><th>№</th><th>Клиент</th><th>Дата</th><th>Итого, руб.</th></tr>
+  {% for e in page %}
+  <tr>
+    <td><a href="{% url 'estimates:detail' e.pk %}">{{ e.pk }}</a></td>
+    <td>{{ e.customer|default:"—" }}</td>
+    <td>{{ e.created_at|date:"d.m.Y H:i" }}</td>
+    <td>{{ e.total }}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="4">Смет пока нет</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}&q={{ query|urlencode }}">Назад</a>{% endif %}
+{% if page.has_next %}<a href="?page={{ page.next_page_number }}&q={{ query|urlencode }}">Дальше</a>{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "estimates/base.html" %}
+{% block content %}
+<h1>Новая смета</h1>
+<p>Незаполненные блоки в смету не попадают.</p>
+<form method="post" novalidate>
+  {% csrf_token %}
+  <div class="nonfield">{{ order.non_field_errors }}</div>
+  <fieldset><legend>Заказ</legend>{{ order.as_p }}</fieldset>
+  {% for title, formset in formsets %}
+    <h2>{{ title }}</h2>
+    {{ formset.management_form }}
+    {{ formset.non_form_errors }}
+    {% for form in formset %}<fieldset>{{ form.as_p }}</fieldset>{% endfor %}
+  {% endfor %}
+  <button>Рассчитать</button>
+</form>
+{% endblock %}

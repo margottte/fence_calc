@@ -1,0 +1,25 @@
+services:
+  web:
+    build: .
+    env_file: .env
+    environment:
+      SQLITE_PATH: /data/db.sqlite3
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - data:/data
+
+  bot:
+    build: .
+    profiles: ["bot"]  # docker compose --profile bot up
+    env_file: .env
+    environment:
+      SQLITE_PATH: /data/db.sqlite3
+    command: python manage.py runbot
+    volumes:
+      - data:/data
+    depends_on: [web]
+    restart: on-failure
+
+volumes:
+  data:

@@ -1,0 +1,22 @@
+{% extends "estimates/base.html" %}
+{% block content %}
+<h1>Смета №{{ estimate.pk }}</h1>
+<p>{{ estimate.customer }}</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Раздел</th><th>Наименование</th><th>Ед.</th><th>Кол-во</th><th>Цена</th><th>Сумма</th></tr>
+  {% for line in estimate.lines.all %}
+  <tr>
+    <td>{{ line.get_category_display }}</td><td>{{ line.name }}</td><td>{{ line.unit }}</td>
+    <td>{{ line.quantity }}</td><td>{{ line.price }}</td><td>{{ line.amount|floatformat:2 }}</td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+<p>Доставка: {{ estimate.delivery }} · Скидка: {{ estimate.discount }}</p>
+<p><strong>Итого: {{ estimate.total }} руб.</strong></p>
+<p><a href="{% url 'estimates:pdf' estimate.pk %}">Скачать PDF</a></p>
+<form method="post" action="{% url 'estimates:delete' estimate.pk %}">
+  {% csrf_token %}<button>Удалить</button>
+</form>
+{% endblock %}
